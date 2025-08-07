@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Up - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style/login.css">
+</head>
+<body>
+    <div class="container">
+        <header class="navbar-top">
+            <div class="topbar-tittle">Build UP</div>
+        </header>
+
+        <div class="content">
+            <div class="body-section">
+                <h1>Transforme seu Corpo em uma Máquina de Guerra!</h1>
+                <p>Build UP é a sua plataforma de treinos completos de calistenia ou academia, onde você será capaz de acomapanhar seus treinos e evolução!</p>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-dumbbell"></i>
+                        <p>Treinos Personalizados</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-bars-progress"></i>
+                        <p>Acompanhe seu Progresso</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-utensils"></i>
+                        <p>Planos Nutricionais únicos para você</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-wifi"></i>
+                        <p>Acompanhe seus treinos de qualquer lugar!</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="login-area">
+                <h1><i class="fas fa-sign-in-alt"></i></h1>
+                <p>Bem-Vindo de Volta! Por favor, faça o login para continuar tendo acesso a todos os nossos recursos</p>
+                <p>Se você não tem uma conta <a href="../pages/user_register.html">registre-se aqui</a></p>
+
+                <form id="login-form" action="" method="post">
+                    <div class="input-group">
+                        <label for="user_name">Usuário:</label>
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="user_name" name="user_name" placeholder="Digite seu usuário" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="user_pass">Senha:</label>
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="user_pass" name="user_pass" placeholder="Digite sua senha" required>
+                    </div>
+
+                    <div class="login-buttons">
+                        <div class="button-grp">
+                            <button type="submit" id="login-button">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+
+                            <button type="button">
+                                <i class="fas fa-key"></i> Esqueci minha senha
+                            </button>
+                        </div>
+
+                        <div class="remember-area">
+                            <input type="checkbox" name="user_remember-pass" id="user_remember">
+                            <label for="user_remember">Lembrar senha</label>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

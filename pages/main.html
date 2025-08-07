@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build UP - Painel do Usuário</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Variáveis CSS */
+    :root {
+      --primary: #0e7c7b;
+      --primary-dark: #0a5e5d;
+      --primary-light: #1dbeb1;
+      --secondary: #18aa72;
+      --text: #2d3436;
+      --text-light: #636e72;
+      --light-gray: #dfe6e9;
+      --white: #ffffff;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-title i {
+      color: var(--primary-dark);
+    }
+
+    .topbar-nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    .topbar-nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: var(--transition);
+    }
+
+    .topbar-nav a:hover {
+      color: var(--primary);
+      background: rgba(10, 94, 93, 0.1);
+    }
+
+    /* Layout Principal */
+    .main-layout {
+      display: flex;
+      margin-top: 70px;
+      min-height: calc(100vh - 70px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 60px;
+      background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+      min-height: 100%;
+      padding: 20px 0;
+      color: white;
+      transition: width 0.3s ease;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar.expanded {
+      width: 250px;
+    }
+
+    .sidebar h3 {
+      padding: 0 20px;
+      margin-bottom: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 1.2rem;
+    }
+
+    .sidebar.expanded h3 {
+      opacity: 1;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .sidebar a i {
+      min-width: 24px;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar a.active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .sidebar a.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: var(--white);
+    }
+
+    .toggle-sidebar {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 15px;
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 10;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      padding: 40px;
+      background-color: #f8f9fa;
+    }
+
+    .content-area h2 {
+      margin-bottom: 20px;
+      color: var(--primary-dark);
+      font-size: 2rem;
+    }
+
+    .content-area p {
+      margin-bottom: 30px;
+      color: var(--text-light);
+    }
+    
+    /* Muscle Grid */
+    .muscle-group-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .muscle-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .muscle-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .muscle-card-img {
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .muscle-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .muscle-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .muscle-card-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .muscle-card h4 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    /* Modal de Exercícios */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 12px;
+      width: 90%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      transform: translateY(50px);
+      transition: transform 0.4s ease;
+    }
+
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 20px;
+      background: var(--primary);
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .modal-header h3 {
+      font-size: 1.5rem;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .close-modal:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    .exercises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .exercise-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: var(--transition);
+      border: 1px solid var(--light-gray);
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .exercise-card-img {
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .exercise-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .exercise-card-content {
+      padding: 15px;
+    }
+
+    .exercise-card h4 {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .exercise-card p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    .select-exercise {
+      width: 100%;
+      padding: 10px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .select-exercise:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Responsividade */
+    @media (max-width: 992px) {
+      .topbar {
+        padding: 0 20px;
+      }
+      
+      .content-area {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar.expanded {
+        width: 200px;
+      }
+      
+      .muscle-group-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar-nav {
+        gap: 10px;
+      }
+      
+      .topbar-nav a {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+      }
+      
+      .sidebar {
+        position: fixed;
+        z-index: 900;
+        height: calc(100vh - 70px);
+        transform: translateX(-100%);
+      }
+      
+      .sidebar.expanded {
+        transform: translateX(0);
+      }
+      
+      .modal {
+        width: 95%;
+      }
+      
+      .exercises-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <i class="fas fa-dumbbell"></i> Build UP
+    </div>
+    <nav class="topbar-nav">
+      <a href="/pages/user_register.html">Perfil</a>
+      <a href="/pages/exercicios.html">Exercícios</a>
+      <a href="/pages/config.html">Configurações</a>
+      <a href="/index.html">Sair</a>
+    </nav>
+  </header>
+
+  <div class="main-layout">
+    <aside class="sidebar" id="sidebar">
+      <button class="toggle-sidebar" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <h3>Menu</h3>
+      <div class="sidebar-nav">
+        <a href="#" class="active">
+          <i class="fas fa-home"></i>
+          <span>Início</span>
+        </a>
+        <a href="#">
+          <i class="fas fa-dumbbell"></i>
+          <span>Meus Treinos</span>
+        </a>
+        <a href="#">
+          <i class="fas fa-history"></i>
+          <span>Histórico</span>
+        </a>
+        <a href="#">
+          <i class="fas fa-bullseye"></i>
+          <span>Metas</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <h2>Grupos Musculares</h2>
+      <p>Escolha um grupo muscular para visualizar os exercícios de calistenia correspondentes:</p>
+
+      <div class="muscle-group-grid">
+        <div class="muscle-card" data-muscle="peitoral">
+          <div class="muscle-card-img">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.kenhub.com%2Fthumbor%2FnbF-1pRP9YKf6nnt-ZaFySrmfSQ%3D%2Ffit-in%2F800x1600%2Ffilters%3Awatermark(%2Fimages%2Flogo_url.png%2C-10%2C-10%2C0)%3Abackground_color(FFFFFF)%3Aformat(jpeg)%2Fimages%2Flibrary%2F10020%2FMusculus_pectoralis_major_02.png&f=1&nofb=1&ipt=f56a8765d44b078ff0899ba83ab6fb9a01a44195757d1f935563d21118c15ad7" alt="Peitoral">
+          </div>
+          <div class="muscle-card-content">
+            <h4>Peitoral</h4>
+          </div>
+        </div>
+        <div class="muscle-card" data-muscle="costas">
+          <div class="muscle-card-img">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg.freepik.com%2Ffotos-premium%2Filustracao-anatomica-dos-musculos-das-costas-destacando-a-estrutura-e-os-detalhes_36722-29970.jpg&f=1&nofb=1&ipt=126ee6392a7152f79aa8819a63edcdac0ebe54fa7ec0266b07eed75f9e1e0970" alt="Costas">
+          </div>
+          <div class="muscle-card-content">
+            <h4>Costas</h4>
+          </div>
+        </div>
+        <div class="muscle-card" data-muscle="pernas">
+          <div class="muscle-card-img">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lifeder.com%2Fwp-content%2Fuploads%2F2021%2F01%2Filustracion-musculos-piernas-3D-lifeder-min-1068x1068.jpg&f=1&nofb=1&ipt=a1d789a64c089a3b190332c3c347c9f4767d59ed2d0053a97b39c09789258737" alt="Pernas">
+          </div>
+          <div class="muscle-card-content">
+            <h4>Pernas</h4>
+          </div>
+        </div>
+        <div class="muscle-card" data-muscle="ombros">
+          <div class="muscle-card-img">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fortopedistadeombro.com.br%2Fwp-content%2Fuploads%2F2023%2F04%2FMusculo-do-Ombro-Guia-Completo-para-Entender-sua-Anatomia-e-Funcionamento-1024x576.webp&f=1&nofb=1&ipt=a26dd24d9721de63e4a13b8dd4b5c3523960958814d22e08f690d0662e737635" alt="Ombros">
+          </div>
+          <div class="muscle-card-content">
+            <h4>Ombros</h4>
+          </div>
+        </div>
+        <div class="muscle-card" data-muscle="core">
+          <div class="muscle-card-img">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fbodycomplete.co.uk%2Fwp-content%2Fuploads%2F2018%2F03%2Fcore-muscles.jpeg&f=1&nofb=1&ipt=e1342113e9623852d284f2fcc90eba7933527975bf89d73fcd6f8c54e77f7d65" alt="Core">
+          </div>
+          <div class="muscle-card-content">
+            <h4>Core (Abdômen)</h4>
+          </div>
+        </div>
+        <div class="muscle-card" data-muscle="bracos">
+          <div class="muscle-card-img">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg.freepik.com%2Ffotos-premium%2Fmusculos-brazo-humano-3d-biceps-resaltados-aislados-sobre-fondo-blanco-ai-generativo_955712-12875.jpg&f=1&nofb=1&ipt=7daa349f7cfed4c01743dc82c3614299c2436b6cba25115a877a8e95f25fc34b" alt="Braços">
+          </div>
+          <div class="muscle-card-content">
+            <h4>Braços</h4>
+          </div>
+        </div>
+      </div>
+
+      <p>Selecione um grupo muscular para ver os exercícios disponíveis.</p>
+    </main>
+  </div>
+
+  <!-- Modal de Exercícios -->
+  <div class="modal-overlay" id="exercisesModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Exercícios para Peitoral</h3>
+        <button class="close-modal" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="exercises-grid" id="exercisesGrid">
+          <!-- Exercícios serão inseridos aqui pelo JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dados de exemplo para os exercícios
+    const exercisesData = {
+      peitoral: [
+        { name: "Flexão de Braço", description: "Exercício fundamental para peitoral", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.gymnasticbodies.com%2Fwp-content%2Fuploads%2F2016%2F10%2Fpushup.jpg&f=1&nofb=1&ipt=2a9d7e7b0b9d2d9a7a0e1b1d7e7f3d3c1e7d9c3d3b7e1d1d9e3c3a7e1d9d3b7e3&h=300" },
+        { name: "Flexão Inclinada", description: "Trabalha mais a parte inferior do peitoral", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Incline-Pushup.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" },
+        { name: "Flexão Declinada", description: "Enfase na parte superior do peitoral", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Decline-Pushup.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" },
+        { name: "Flexão Diamante", description: "Trabalha peitoral interno e tríceps", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.gymnasticbodies.com%2Fwp-content%2Fuploads%2F2016%2F10%2Fdiamond-pushup.jpg&f=1&nofb=1&ipt=2a9d7e7b0b9d2d9a7a0e1b1d7e7f3d3c1e7d9c3d3b7e1d1d9e3c3a7e1d9d3b7e3&h=300" }
+      ],
+      costas: [
+        { name: "Barra Fixa", description: "Exercício completo para costas", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Pullup.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" },
+        { name: "Remada Invertida", description: "Excelente para espessura das costas", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Inverted-Row.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" }
+      ],
+      pernas: [
+        { name: "Agachamento", description: "Exercício fundamental para pernas", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Squat.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" },
+        { name: "Afundo", description: "Trabalha pernas unilateralmente", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Lunge.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" }
+      ],
+      ombros: [
+        { name: "Flexão Pike", description: "Excelente para ombros e core", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Pike-Pushup.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" },
+        { name: "Parada de Mãos", description: "Exercício avançado para ombros", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.gymnasticbodies.com%2Fwp-content%2Fuploads%2F2016%2F10%2Fhandstand.jpg&f=1&nofb=1&ipt=2a9d7e7b0b9d2d9a7a0e1b1d7e7f3d3c1e7d9c3d3b7e1d1d9e3c3a7e1d9d3b7e3&h=300" }
+      ],
+      core: [
+        { name: "Prancha", description: "Exercício isométrico para core", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Plank.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" },
+        { name: "Abdominal Bicicleta", description: "Excelente para oblíquos", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Bicycle-Crunch.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" }
+      ],
+      bracos: [
+        { name: "Flexão Diamante", description: "Foco em tríceps", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.gymnasticbodies.com%2Fwp-content%2Fuploads%2F2016%2F10%2Fdiamond-pushup.jpg&f=1&nofb=1&ipt=2a9d7e7b0b9d2d9a7a0e1b1d7e7f3d3c1e7d9c3d3b7e1d1d9e3c3a7e1d9d3b7e3&h=300" },
+        { name: "Barra Fixa Supinada", description: "Foco em bíceps", img: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.muscleandfitness.com%2Fwp-content%2Fuploads%2F2019%2F05%2F1109-Bodyweight-Chinup.jpg%3Fw%3D1109%26quality%3D86%26strip%3Dall&f=1&nofb=1&ipt=7d8e8b8f8b8e8f8b8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e8f8b8e&h=300" }
+      ]
+    };
+
+    // Funções para controle do sidebar
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('expanded');
+    }
+
+    // Funções para controle do modal
+    function openModal(muscleGroup) {
+      const modal = document.getElementById('exercisesModal');
+      const title = document.getElementById('modalTitle');
+      const grid = document.getElementById('exercisesGrid');
+      
+      // Atualizar título
+      title.textContent = `Exercícios para ${muscleGroup.charAt(0).toUpperCase() + muscleGroup.slice(1)}`;
+      
+      // Limpar grid
+      grid.innerHTML = '';
+      
+      // Adicionar exercícios
+      exercisesData[muscleGroup].forEach(exercise => {
+        const exerciseCard = document.createElement('div');
+        exerciseCard.className = 'exercise-card';
+        exerciseCard.innerHTML = `
+          <div class="exercise-card-img">
+            <img src="${exercise.img}" alt="${exercise.name}">
+          </div>
+          <div class="exercise-card-content">
+            <h4>${exercise.name}</h4>
+            <p>${exercise.description}</p>
+            <button class="select-exercise" onclick="selectExercise('${exercise.name}')">
+              Selecionar
+            </button>
+          </div>
+        `;
+        grid.appendChild(exerciseCard);
+      });
+      
+      // Mostrar modal
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Previne scroll da página principal
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('exercisesModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = ''; // Restaura scroll
+    }
+
+    function selectExercise(exerciseName) {
+      alert(`Exercício "${exerciseName}" selecionado!`);
+      // Aqui você pode adicionar a lógica para adicionar o exercício ao treino
+      closeModal();
+    }
+
+    // Adicionar eventos aos cards de grupo muscular
+    document.querySelectorAll('.muscle-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const muscleGroup = this.dataset.muscle;
+        openModal(muscleGroup);
+      });
+    });
+
+    // Fechar modal ao clicar fora
+    document.getElementById('exercisesModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

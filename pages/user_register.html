@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Cadastro | Build UP - Transforme Seu Corpo</title>
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <div class="topbar-title">
+                <i class="fas fa-dumbbell"></i> Build UP
+            </div>
+            <nav class="topbar-nav">
+                <a href="login.html">Entrar</a>
+                <a href="#" class="active">Cadastre-se</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <div class="register-area">
+                <div class="register-header">
+                    <h1><i class="fa-regular fa-id-card"></i> Crie sua conta</h1>
+                    <p class="subtitle">Junte-se à comunidade Build UP e comece sua transformação hoje mesmo</p>
+                </div>
+                
+                <form action="#" method="post" class="register-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="user_name">Nome completo</label>
+                            <div class="input-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="user_name" name="user_name" placeholder="Digite seu nome completo" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="user_name">Peso</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-weight-scale"></i>
+                                <input type="number" id="user_weight" name="user_weight" placeholder="Digite seu Peso: Kg" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="user_strong">Nível de atividade física</label>
+                            <div class="input-icon">
+                                <i class="fas fa-dumbbell"></i>
+                                <select id="user_strong" name="user_strong" required>
+                                    <option value="" disabled selected>Selecione seu nível</option>
+                                    <option value="iniciante">Iniciante - Começando agora</option>
+                                    <option value="praticante">Praticante - 1-3x por semana</option>
+                                    <option value="moderado">Moderado - 3-5x por semana</option>
+                                    <option value="avancado">Avançado - 5+ vezes por semana</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row double">
+                        <div class="input-group">
+                            <label for="user_height">Altura (cm)</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-ruler-vertical"></i>
+                                <input type="number" id="user_height" name="user_height" placeholder="Ex: 175" min="100" max="250" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="user_age">Idade</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-calendar"></i>
+                                <input type="number" id="user_age" name="user_age" placeholder="Ex: 25" min="12" max="120" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="user_pass">Senha</label>
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="user_pass" name="user_pass" placeholder="Crie uma senha segura" minlength="8" required>
+                                <button type="button" class="show-password" aria-label="Mostrar senha">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <span class="strength-bar"></span>
+                                <span class="strength-bar"></span>
+                                <span class="strength-bar"></span>
+                                <span class="strength-text">Força da senha</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="confirm_pass">Confirme sua senha</label>
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="confirm_pass" name="confirm_pass" placeholder="Digite novamente sua senha" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <button type="submit" class="register-button">
+                            <i class="fas fa-user-plus"></i> Criar minha conta
+                        </button>
+                        <p class="login-link">Já tem uma conta? <a href="login.html">Faça login aqui</a></p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="features">
+                <div class="features-header">
+                    <h2><i class="fas fa-star"></i> Por que escolher o Build UP?</h2>
+                    <p class="features-subtitle">Descubra como podemos ajudá-lo a alcançar seus objetivos fitness</p>
+                </div>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Acompanhamento de Progresso</h3>
+                        <p>Registre seus treinos e veja sua evolução com gráficos detalhados.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3>Planos Personalizados</h3>
+                        <p>Treinos adaptados ao seu nível e objetivos específicos.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Orientação Nutricional</h3>
+                        <p>Receitas e planos alimentares para complementar seus treinos.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Comunidade Ativa</h3>
+                        <p>Conecte-se com outras pessoas e compartilhe suas conquistas.</p>
+                    </div>
+                </div>
+
+                <div class="testimonials">
+                    <h3><i class="fas fa-quote-left"></i> Depoimentos</h3>
+                    <div class="testimonial-card">
+                        <p>"O Build UP mudou minha relação com os exercícios. Em 3 meses já vi resultados incríveis!"</p>
+                        <div class="testimonial-author">
+                            <strong>Carlos, 28 anos</strong>
+                            <span>Perdeu 12kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.show-password').forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                const icon = this.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+
+        document.getElementById('user_pass').addEventListener('input', function() {
+            const strengthBars = document.querySelectorAll('.strength-bar');
+            const strengthText = document.querySelector('.strength-text');
+            const password = this.value;
+            let strength = 0;
+
+            strengthBars.forEach(bar => bar.style.backgroundColor = '#ddd');
+            
+            if (password.length > 0) strength++;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            if (strength > 0) {
+                for (let i = 0; i < strength && i < strengthBars.length; i++) {
+                    strengthBars[i].style.backgroundColor = 
+                        strength < 2 ? '#ff4757' : 
+                        strength < 4 ? '#ffa502' : '#2ed573';
+                }
+                
+                strengthText.textContent = 
+                    strength < 2 ? 'Fraca' : 
+                    strength < 4 ? 'Média' : 'Forte';
+            } else {
+                strengthText.textContent = 'Força da senha';
+            }
+        });
+    </script>
+</body>
+</html>
